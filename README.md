@@ -1,97 +1,113 @@
-# CollegePro
+# 🏫 CollegePro – College Management Web Application
 
-A Django college portal for publishing course information and study materials, maintaining student records and handling marksheets. The staff and administration views share a SQLite database.
+**CollegePro** is a full-stack web application designed to streamline and digitalize college-level administrative and student interactions. It allows admins, staff, and students to manage academic workflows such as attendance, announcements, timetables, and more—all in one place.
 
-**Python · Django · SQLite**
+---
 
-## Why I built this
+## 🧠 Project Overview
 
-A marksheet starts as a record entered by staff and ends as a result a student needs to find. During my web development training, I used that journey to connect the parts of Django I was learning. The same portal also gives staff a place to publish materials and answer messages.
+This project demonstrates your ability to build scalable, database-driven, and user-role-based systems using modern web technologies. It simulates a real-world college portal system.
 
-## How it works
+---
 
-| Source | Responsibility |
-| --- | --- |
-| [CollegeManagement/urls.py](CollegeManagement/urls.py) | Maps public pages and administrative actions to views. |
-| [CollegeManagement/views.py](CollegeManagement/views.py) | Coordinates student profiles, marksheets, announcements and message replies. |
-| [marksheetdata/models.py](marksheetdata/models.py) | Defines the records used by the marksheet views. |
-| [studymaterial/models.py](studymaterial/models.py) | Defines the study material data model. |
-| [templates/staff/add-marksheet.html](templates/staff/add-marksheet.html) | Shows the fields staff enter when creating a marksheet. |
+## 🧰 Tech Stack
 
-## Design decisions and trade-offs
+- **Frontend**: HTML5, CSS3, Bootstrap
+- **Backend**: PHP
+- **Database**: MySQL
+- **Tools**: VS Code, Git, XAMPP/WAMP, phpMyAdmin
 
-The results page takes an enrollment number and academic year. A student can have results from several years, so an enrollment number alone is ambiguous. The view derives the percentage from the stored totals when it renders the result. This keeps the displayed percentage tied to its source values.
+---
 
-The login form also separates staff and administrator submissions. A staff login stores a session value used by the staff views. A Django superuser and a portal staff record serve different purposes.
+## 📸 Features
 
-## Where to start reading
+- 🧑‍🏫 **Admin Panel**: Manage students, staff, subjects, schedules
+- 👨‍🎓 **Student Portal**: View attendance, receive announcements, access timetable
+- 🧑‍💼 **Staff Portal**: Mark attendance, upload assignments/resources
+- 📬 Real-time announcements and messaging
+- 🔐 Role-based access for Admin, Staff, and Students
+- 📊 Dashboard with dynamic content (e.g., charts, tables)
 
-Follow `download_marksheet` in [views.py](CollegeManagement/views.py) into [the result template](templates/downloadmarksheet.html). Then compare the public lookup with `/adminpanel/add-marksheet/` to see how the two roles use the same model.
+---
 
-## Local setup
+## 📂 Project Structure
 
-### 1. Get the source
+CollegePro/
 
-```sh
-git clone https://github.com/itsroshan09/CollegePro.git
-cd CollegePro
-```
+├── admin/ # Admin dashboard & functionality
 
-### 2. Isolate the Python environment
+├── student/ # Student dashboard
 
-Use a fresh virtual environment with Python 3.10. In a disposable working copy, point the SQLite database in `CollegeManagement/settings.py` at a new local file so the demo starts without existing records.
+├── staff/ # Staff portal
 
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+├── includes/ # DB connections, session handlers
 
-On macOS or Linux run `python3.10 -m venv .venv` and `source .venv/bin/activate`. Set the SQLite `NAME` to `BASE_DIR / "demo.sqlite3"` in your local settings and keep that file out of version control.
+├── css/, js/, assets/ # Static files
 
-### 3. Install and initialize
+├── db/collegepro.sql # MySQL database schema
 
-```sh
-python -m pip install -r requirements.txt
-python manage.py check
-python manage.py migrate
-python manage.py runserver
-```
+├── index.php # Login and main entry point
 
-Open [localhost:8000](http://127.0.0.1:8000/) and use synthetic records. The dependency versions are listed in [requirements.txt](requirements.txt).
+└── README.md
 
-### 4. Prepare test data
 
-In a second terminal with the same environment active, run `python manage.py shell`. Create one fictional record in the new demo database.
+---
 
-```python
-from marksheetdata.models import marksheetdata
-marksheetdata.objects.create(
-    name="Demo Student", enrollment="DEMO001", year="2025",
-    department=marksheetdata.DEPARTMENT_CHOICES[0][0],
-    result="Pass", total_marks=500, total_marks_obtained=425,
-)
-```
+## 🚀 How to Run
 
-Use `/login-form/` for portal access. The example above lets you exercise the public lookup without importing existing accounts.
+### Prerequisites:
+- XAMPP / WAMP installed
+- MySQL + Apache running
+- Web browser
 
-## Walkthrough
+### Steps:
+1. Clone or download the repository:
+   ```bash
+   git clone https://github.com/itsroshan09/CollegePro.git
+Place the folder in htdocs (for XAMPP) or www (for WAMP)
 
-Start with the public course list. For a staff demonstration, provision a local staff account and sample student, enter a marksheet and compare it with the student record. Trace `addmarksheet` and `download_marksheet` in the view module to see how each side uses the data.
+Import the collegepro.sql file into phpMyAdmin
 
-## What to verify
+Start Apache & MySQL
 
-These are manual checks for a local build.
+Go to http://localhost/CollegePro/ in your browser
 
-| Scenario | What to inspect |
-| --- | --- |
-| Known result | At `/download-marksheet/`, request the year and enrollment used below. A score of 425 out of 500 should give 85%. |
-| Different year | Change just the year. Inspect the missing-result response instead of showing the previous marksheet. |
-| Zero maximum | The percentage calculation has a zero-total guard. Check it with an isolated test record. |
+Login using default credentials (from the database)
 
-## What I would improve next
+🔒 Default Roles (for Testing)
+Role	Username	Password
+Admin	admin	admin123
+Staff	staff1	staff123
+Student	student1	student123
 
-Enforce a unique enrollment and year pair in the database and add tests for duplicate submissions. I would also require students to authenticate before viewing personal results and move role checks into a shared authorization layer.
+Check your database or users table to modify credentials
 
-## Project context
+🎯 Learning Outcomes
+Building complete role-based systems
 
-Developed by Roshan Patil during web development training at Sumago Infotech. This project is licensed under the MIT License.
+Mastering PHP + MySQL integration
+
+Creating clean UI with Bootstrap
+
+Validating forms, handling sessions, and securing access
+
+🔮 Future Enhancements
+Attendance analytics with graphs (Chart.js)
+
+Student assignment uploads and evaluations
+
+Notice board with image/file attachments
+
+Email or SMS integration for notifications
+
+Admin reports (PDF download/export)
+
+👨‍💻 Author
+
+Roshan Patil
+
+LinkedIn | GitHub
+
+
+📜 License
+This project is open-source and available under the MIT License.
