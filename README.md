@@ -1,113 +1,34 @@
-# 🏫 CollegePro – College Management Web Application
+# CollegePro
 
-**CollegePro** is a full-stack web application designed to streamline and digitalize college-level administrative and student interactions. It allows admins, staff, and students to manage academic workflows such as attendance, announcements, timetables, and more—all in one place.
+A Django college portal for publishing course information and study materials, maintaining student records and handling marksheets. The staff and administration views share a SQLite database.
 
----
+## How it works
 
-## 🧠 Project Overview
+| Source | Responsibility |
+| --- | --- |
+| [CollegeManagement/urls.py](CollegeManagement/urls.py) | Maps public pages and administrative actions to views. |
+| [CollegeManagement/views.py](CollegeManagement/views.py) | Coordinates student profiles, marksheets, announcements and message replies. |
+| [marksheetdata/models.py](marksheetdata/models.py) | Defines the records used by the marksheet views. |
+| [studymaterial/models.py](studymaterial/models.py) | Defines the study material data model. |
+| [templates/staff/add-marksheet.html](templates/staff/add-marksheet.html) | Shows the fields staff enter when creating a marksheet. |
 
-This project demonstrates your ability to build scalable, database-driven, and user-role-based systems using modern web technologies. It simulates a real-world college portal system.
+## Local setup
 
----
+Use a fresh virtual environment with Python 3.10. In a disposable working copy, point the SQLite database in `CollegeManagement/settings.py` at a new local file so the demo starts without existing records.
 
-## 🧰 Tech Stack
+```sh
+python -m pip install -r requirements.txt
+python manage.py check
+python manage.py migrate
+python manage.py runserver
+```
 
-- **Frontend**: HTML5, CSS3, Bootstrap
-- **Backend**: PHP
-- **Database**: MySQL
-- **Tools**: VS Code, Git, XAMPP/WAMP, phpMyAdmin
+Open [localhost:8000](http://127.0.0.1:8000/) and use synthetic records. The dependency versions are listed in [requirements.txt](requirements.txt).
 
----
+## Walkthrough
 
-## 📸 Features
+Start with the public course list. For a staff demonstration, provision a local staff account and sample student, enter a marksheet and compare it with the student record. Trace `addmarksheet` and `download_marksheet` in the view module to see how each side uses the data.
 
-- 🧑‍🏫 **Admin Panel**: Manage students, staff, subjects, schedules
-- 👨‍🎓 **Student Portal**: View attendance, receive announcements, access timetable
-- 🧑‍💼 **Staff Portal**: Mark attendance, upload assignments/resources
-- 📬 Real-time announcements and messaging
-- 🔐 Role-based access for Admin, Staff, and Students
-- 📊 Dashboard with dynamic content (e.g., charts, tables)
+## Project context
 
----
-
-## 📂 Project Structure
-
-CollegePro/
-
-├── admin/ # Admin dashboard & functionality
-
-├── student/ # Student dashboard
-
-├── staff/ # Staff portal
-
-├── includes/ # DB connections, session handlers
-
-├── css/, js/, assets/ # Static files
-
-├── db/collegepro.sql # MySQL database schema
-
-├── index.php # Login and main entry point
-
-└── README.md
-
-
----
-
-## 🚀 How to Run
-
-### Prerequisites:
-- XAMPP / WAMP installed
-- MySQL + Apache running
-- Web browser
-
-### Steps:
-1. Clone or download the repository:
-   ```bash
-   git clone https://github.com/itsroshan09/CollegePro.git
-Place the folder in htdocs (for XAMPP) or www (for WAMP)
-
-Import the collegepro.sql file into phpMyAdmin
-
-Start Apache & MySQL
-
-Go to http://localhost/CollegePro/ in your browser
-
-Login using default credentials (from the database)
-
-🔒 Default Roles (for Testing)
-Role	Username	Password
-Admin	admin	admin123
-Staff	staff1	staff123
-Student	student1	student123
-
-Check your database or users table to modify credentials
-
-🎯 Learning Outcomes
-Building complete role-based systems
-
-Mastering PHP + MySQL integration
-
-Creating clean UI with Bootstrap
-
-Validating forms, handling sessions, and securing access
-
-🔮 Future Enhancements
-Attendance analytics with graphs (Chart.js)
-
-Student assignment uploads and evaluations
-
-Notice board with image/file attachments
-
-Email or SMS integration for notifications
-
-Admin reports (PDF download/export)
-
-👨‍💻 Author
-
-Roshan Patil
-
-LinkedIn | GitHub
-
-
-📜 License
-This project is open-source and available under the MIT License.
+Developed by Roshan Patil during web development training at Sumago Infotech. This project is licensed under the MIT License.
